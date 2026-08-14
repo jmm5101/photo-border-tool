@@ -80,12 +80,12 @@
         <section class="card">
           <span class="section-label">Labels</span>
           <p class="hint" style="margin-top:0;margin-bottom:0.7rem">
-            Date, filename, and camera fill from the photo. Credit is editable and remembers the last handle you used.
+            Date, filename, and camera fill from the photo’s metadata. Credit starts empty and remembers whatever you type.
           </p>
           <div class="field">
             <label for="brand">Credit / brand (bottom right)</label>
             <div class="field-row">
-              <input id="brand" type="text" maxlength="80" autocomplete="username" spellcheck="false" value="@DIGITALAMMONIUM"/>
+              <input id="brand" type="text" maxlength="80" autocomplete="username" spellcheck="false" value="" placeholder="@yourhandle"/>
               <button type="button" class="ghost btn-icon" id="resetBrand" title="Reset to @DIGITALAMMONIUM">Reset</button>
             </div>
           </div>
@@ -149,7 +149,7 @@
           <li><strong>Left top</strong> — date as <code>YYYY.MM.DD.HH.MM</code> from DateTimeOriginal (then DateTime, then DateTimeDigitized).</li>
           <li><strong>Left bottom</strong> — cleaned filename (strips <code>copy</code>, <code>(2)</code>, <code>v2</code>).</li>
           <li><strong>Right top</strong> — camera line: <code>Model | 1/250 | f/2.8 | ISO 100 | 50mm | Lens</code>. Long lines end with an ellipsis.</li>
-          <li><strong>Bottom right</strong> — credit / brand. Default is <code>@DIGITALAMMONIUM</code>. This is a regular field: type any handle or name. The last value you used is remembered on this device for the next visit.</li>
+          <li><strong>Bottom right</strong> — credit / brand. Starts empty. Type any handle or name; the last non-empty value is remembered on this device for the next visit. Reset fills <code>@DIGITALAMMONIUM</code>.</li>
         </ul>
         <p>All four labels are editable after a photo loads. Leave a field blank to hide that label. Vertical text is rotated 90° counter-clockwise so it reads bottom → top, matching the desktop tool.</p>
 
