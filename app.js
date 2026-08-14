@@ -539,14 +539,12 @@
   }
 
   function escapeHtml(s) {
-    const map = {
-      "&": "&" + "amp;",
-      "<": "&" + "lt;",
-      ">": "&" + "gt;",
-      '"': "&" + "quot;",
-      "'": "&#" + "39;"
-    };
-    return String(s).replace(/[&<>"']/g, (c) => map[c]);
+    return String(s)
+      .replace(/&/g, "\u0026amp;")
+      .replace(/</g, "\u0026lt;")
+      .replace(/>/g, "\u0026gt;")
+      .replace(/"/g, "\u0026quot;")
+      .replace(/'/g, "\u0026#39;");
   }
 
   function paintDropper() {
