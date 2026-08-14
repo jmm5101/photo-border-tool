@@ -8,8 +8,10 @@ Live (after Pages is enabled): **https://jmm5101.github.io/photo-border-tool/**
 
 | File | Role |
 |------|------|
-| `index.html` | Entire app (HTML + CSS + JS) |
-| `logo.svg` | App icon / favicon (tree in the tool’s blue frame) |
+| `index.html` | Page and controls |
+| `styles.css` | Mobile-first dark glass UI |
+| `app.js` | EXIF, border engine, live preview, download |
+| `logo.svg` | App icon / favicon |
 | `GROK_BUILD_PROMPT.md` | Paste-ready prompt for future Grok Build edits |
 | `.nojekyll` | Tells GitHub Pages not to run Jekyll |
 
@@ -36,24 +38,16 @@ The web app uses SIL OFL Google Fonts that read like engineering-plan lettering:
 - **Oswald** — condensed gothic title block
 - **Titillium Web** — CAD / engineering UI
 
-## Deploy to GitHub Pages
+## Enable GitHub Pages
 
-From this folder:
+Repo: https://github.com/jmm5101/photo-border-tool
 
-```bash
-cd ~/grok-projects/photo-border-web
-git init
-git add index.html logo.svg README.md GROK_BUILD_PROMPT.md .nojekyll .github
-git commit -m "Photo Border Tool web app"
-# if the remote already exists:
-git remote add origin https://github.com/jmm5101/photo-border-tool.git
-git branch -M main
-git push -u origin main
-```
+1. Open **Settings → Pages**
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**
+3. Branch: **main** / folder: **/ (root)**
+4. Save, wait about a minute, then open https://jmm5101.github.io/photo-border-tool/
 
-Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root)**.
-
-Wait a minute, then open `https://jmm5101.github.io/photo-border-tool/`.
+Or use **GitHub Actions** (workflow at `.github/workflows/pages.yml`). First time: Settings → Pages → Source: **GitHub Actions**.
 
 ## Privacy
 
