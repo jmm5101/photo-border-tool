@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Photo Border Tool">
+  <rect width="1024" height="1024" rx="228" fill="#003153"/>
+  <rect x="86" y="86" width="852" height="852" rx="168" fill="#f4ead4"/>
+  <g transform="translate(512 560)">
+    <path d="M-28 210 V70" stroke="#6b3d1f" stroke-width="54" stroke-linecap="round"/>
+    <path d="M-28 78 C-92 18 -118 -40 -70 -48 C-150 -70 -146 -150 -82 -148 C-96 -220 -20 -248 18 -196 C58 -250 150 -220 126 -150 C196 -146 210 -70 138 -46 C188 -28 168 28 92 72 Z" fill="#2f9b3a"/>
+    <path d="M-70 -20 C-20 -90 70 -70 86 -10 C40 -36 -10 -8 -70 -20Z" fill="#47b84a" opacity=".85"/>
+    <ellipse cx="-78" cy="-70" rx="16" ry="22" fill="#6ed36a"/>
+    <ellipse cx="18" cy="-118" rx="15" ry="21" fill="#6ed36a"/>
+    <ellipse cx="86" cy="-36" rx="14" ry="20" fill="#6ed36a"/>
+    <ellipse cx="-8" cy="18" rx="15" ry="20" fill="#6ed36a"/>
+    <path d="M-28 70 C-70 40 -88 8 -70 -6" stroke="#8a5528" stroke-width="28" fill="none" stroke-linecap="round"/>
+    <path d="M-28 78 C20 42 52 12 64 -8" stroke="#8a5528" stroke-width="28" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
