@@ -625,14 +625,11 @@
     if (!encoded) { showToast("Could not encode JPEG"); return; }
     const { blob, filename } = encoded;
     const file = new File([blob], filename, { type: "image/jpeg" });
-    const canShareFiles = typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
+    const shareData = { files: [file] };
+    const canShareFiles = typeof navigator.canShare === "function" && navigator.canShare(shareData);
     if (canShareFiles) {
       try {
-        await navigator.share({
-          files: [file],
-          title: filename,
-          text: (brandEl.value || "").trim() || "Framed with Photo Border Tool"
-        });
+        await navigator.share(shareData);
         savePrefs();
         showToast("Shared");
         return;
@@ -641,11 +638,7 @@
       }
     }
     await downloadJpeg();
-    try {
-      const text = encodeURIComponent((brandEl.value || "").trim() || "");
-      window.open("https://x.com/intent/post?text=" + text, "_blank", "noopener");
-    } catch (e) {}
-    showToast("Downloaded — attach it in X or save to Photos");
+    showToast("Downloaded — open Files or Photos, or attach in X");
   }
 
   drop.addEventListener("keydown", (e) => {
