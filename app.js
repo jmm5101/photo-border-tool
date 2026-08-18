@@ -162,28 +162,28 @@
   function cleanFilenameStem(stem) {
     let name = String(stem || "");
     const patterns = [
-      /[\s._-]*copy(?:[\s._-]*\d+)?\b/ig,
-      /\s*\(\d+\)/g,
-      /[\s._-]*v\d+\b/ig
+      /[\\s._-]*copy(?:[\\s._-]*\\d+)?\\b/ig,
+      /\\s*\\(\\d+\\)/g,
+      /[\\s._-]*v\\d+\\b/ig
     ];
     let changed = true;
     while (changed) {
       const prev = name;
       for (const pat of patterns) name = name.replace(pat, "");
-      name = name.replace(/[\s._-]+$/g, "").replace(/^[\s._-]+/g, "");
-      name = name.replace(/\s+/g, " ").trim();
+      name = name.replace(/[\\s._-]+$/g, "").replace(/^[\\s._-]+/g, "");
+      name = name.replace(/\\s+/g, " ").trim();
       changed = name !== prev;
     }
     return name || String(stem || "photo");
   }
 
   function stemFromFilename(filename) {
-    return String(filename || "photo").replace(/\.[^.]+$/, "");
+    return String(filename || "photo").replace(/\\.[^.]+$/, "");
   }
 
   function formatDatetime(raw) {
     if (!raw || typeof raw !== "string") return "";
-    const m = raw.trim().match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})(?::\d{2})?/);
+    const m = raw.trim().match(/^(\\d{4}):(\\d{2}):(\\d{2})[ T](\\d{2}):(\\d{2})(?::\\d{2})?/);
     if (!m) return "";
     return m[1] + "." + m[2] + "." + m[3] + "." + m[4] + "." + m[5];
   }
@@ -231,7 +231,7 @@
   function formatFNumber(value) {
     const f = asFloat(value);
     if (f == null || f <= 0) return "";
-    let text = f.toFixed(1).replace(/0+$/, "").replace(/\.$/, "");
+    let text = f.toFixed(1).replace(/0+$/, "").replace(/\\.$/, "");
     return "f/" + text;
   }
 
@@ -253,7 +253,7 @@
 
   function cleanExifStr(v) {
     if (v == null) return "";
-    return String(v).replace(/\0/g, "").trim();
+    return String(v).replace(/\\0/g, "").trim();
   }
 
   function buildCameraLine(exif) {
@@ -400,19 +400,31 @@
     return { w, h: ascent + descent, ascent, descent };
   }
 
+  const TEXT_SSAA = 2;
+
   function renderHorizontalText(text, size, color) {
+    const ss = TEXT_SSAA;
+    const drawSize = Math.max(1, Math.round(size) * ss);
     const probe = document.createElement("canvas").getContext("2d");
-    const m = measureText(probe, text, size);
-    const pad = 2;
-    const c = document.createElement("canvas");
-    c.width = Math.max(1, Math.ceil(m.w) + pad * 2);
-    c.height = Math.max(1, Math.ceil(m.h) + pad * 2);
-    const ctx = c.getContext("2d");
-    ctx.font = fontCss(size);
-    ctx.fillStyle = "rgb(" + color[0] + "," + color[1] + "," + color[2] + ")";
-    ctx.textBaseline = "alphabetic";
-    ctx.fillText(text, pad, pad + m.ascent);
-    return c;
+    const m = measureText(probe, text, drawSize);
+    const pad = Math.max(2, ss);
+    const hi = document.createElement("canvas");
+    hi.width = Math.max(1, Math.ceil(m.w) + pad * 2);
+    hi.height = Math.max(1, Math.ceil(m.h) + pad * 2);
+    const hctx = hi.getContext("2d");
+    hctx.font = fontCss(drawSize);
+    hctx.fillStyle = "rgb(" + color[0] + "," + color[1] + "," + color[2] + ")";
+    hctx.textBaseline = "alphabetic";
+    hctx.textAlign = "left";
+    hctx.fillText(text, pad, Math.round(pad + m.ascent));
+    const out = document.createElement("canvas");
+    out.width = Math.max(1, Math.round(hi.width / ss));
+    out.height = Math.max(1, Math.round(hi.height / ss));
+    const octx = out.getContext("2d");
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = "high";
+    octx.drawImage(hi, 0, 0, out.width, out.height);
+    return out;
   }
 
   function rotate90CCW(src) {
@@ -420,6 +432,7 @@
     dst.width = src.height;
     dst.height = src.width;
     const ctx = dst.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
     ctx.translate(0, src.width);
     ctx.rotate(-Math.PI / 2);
     ctx.drawImage(src, 0, 0);
@@ -438,14 +451,17 @@
     ctx.fillStyle = "rgb(" + opts.fill[0] + "," + opts.fill[1] + "," + opts.fill[2] + ")";
     ctx.fillRect(0, 0, pageW, pageH);
     ctx.drawImage(photo, 0, 0, photoW, photoH, t, t, photoW, photoH);
-    const size = Math.max(1, t / FONT_TO_BORDER_RATIO);
+    const size = Math.max(1, Math.round(t / FONT_TO_BORDER_RATIO));
     const pad = Math.max(2, Math.floor(t / 8));
     const color = opts.text;
     if (opts.brand) {
       const brandImg = renderHorizontalText(opts.brand, size, color);
-      const bx = pageW - pad - brandImg.width;
-      const by = t + photoH + Math.floor((t - brandImg.height) / 2);
+      const bx = Math.round(pageW - pad - brandImg.width);
+      const by = Math.round(t + photoH + Math.floor((t - brandImg.height) / 2));
+      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(brandImg, bx, by);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
     }
     const leftMid = Math.floor(t / 2);
     const rightMid = t + photoW + Math.floor(t / 2);
@@ -453,21 +469,27 @@
       if (!text) return;
       const layer = renderHorizontalText(text, size, color);
       const rotated = rotate90CCW(layer);
-      let x = midX - Math.floor(rotated.width / 2);
-      let y = topY;
+      let x = Math.round(midX - Math.floor(rotated.width / 2));
+      let y = Math.round(topY);
       x = Math.max(0, Math.min(x, pageW - rotated.width));
       y = Math.max(0, Math.min(y, pageH - rotated.height));
+      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(rotated, x, y);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
     }
     if (opts.date) placeVertical(opts.date, leftMid, t + pad);
     if (opts.name) {
       const nameLayer = renderHorizontalText(opts.name, size, color);
       const nameRot = rotate90CCW(nameLayer);
-      let x = leftMid - Math.floor(nameRot.width / 2);
-      let y = t + photoH - pad - nameRot.height;
+      let x = Math.round(leftMid - Math.floor(nameRot.width / 2));
+      let y = Math.round(t + photoH - pad - nameRot.height);
       x = Math.max(0, Math.min(x, pageW - nameRot.width));
       y = Math.max(0, Math.min(y, pageH - nameRot.height));
+      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(nameRot, x, y);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
     }
     if (opts.camera) {
       const maxRun = Math.max(8, photoH - 2 * pad);
