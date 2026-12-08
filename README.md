@@ -2,7 +2,7 @@
 
 Mobile-friendly GitHub Pages port of the desktop **Photo Border Tool**. Upload a JPEG, read date / camera EXIF, paint a professional border, and download `<name>_framed.jpg`. Everything runs in the browser.
 
-Live (after Pages is enabled): **https://jmm5101.github.io/photo-border-tool/**
+Live: **https://jmm5101.github.io/photo-border-tool/**
 
 ## Files
 
@@ -36,23 +36,6 @@ The web app uses SIL OFL Google Fonts that read like engineering-plan lettering:
 - **Oswald** — condensed gothic title block
 - **Titillium Web** — CAD / engineering UI
 
-## Enable GitHub Pages
-
-Repo: https://github.com/jmm5101/photo-border-tool
-
-**Easiest (recommended):**
-
-1. Open **Settings → Pages**
-2. Under **Build and deployment → Source**, choose **Deploy from a branch**
-3. Branch: **main** / folder: **/ (root)**
-4. Save, wait ~30–60 seconds, then open https://jmm5101.github.io/photo-border-tool/
-
-(The Actions workflow is also present if you later prefer GitHub Actions as the source.)
-
 ## Privacy
 
 Photos and EXIF never leave the device. Preferences (color, width, last credit, font) stay in `localStorage` on that browser.
-
-## Original desktop app
-
-The Python / Mac app remains at `~/grok-projects/photo-border-tool`. This folder is the static web port only.
